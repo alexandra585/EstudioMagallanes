@@ -75,5 +75,13 @@
       "caso": "Asesoría corporativa",
       "texto": "Resolvieron una contingencia corporativa y contractual compleja salvaguardando el patrimonio de nuestra empresa. Rigor técnico de primer nivel."
     }
-  ]
+  ],
+  "redes": {
+    "facebook": "",
+    "instagram": "",
+    "tiktok": "https://www.tiktok.com/@magallanes.asociados",
+    "linkedin": "",
+    "x": "",
+    "youtube": ""
+  }
 }

@@ -2,6 +2,7 @@ import { Link } from '../lib/router'
 import { Mail, Phone, MapPin } from 'lucide-react'
 import { NAV, SITE } from '../config/site'
 import { Logo } from './Header'
+import SocialLinks from './SocialLinks'
 export default function Footer() {
   return (<footer className="relative overflow-hidden bg-[#08121d] text-slate-300">
     <div className="bronze-line" />
@@ -9,7 +10,8 @@ export default function Footer() {
     <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-20 md:grid-cols-12">
       <div className="md:col-span-5"><Logo />
         <p className="text-gold-grad mt-6 font-serif text-3xl italic">“{SITE.tagline}”</p>
-        <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">Firma jurídica multidisciplinaria especializada en defensa penal de alta complejidad, derecho familiar, civil, corporativo y patrimonial en Lima.</p></div>
+        <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">Firma jurídica multidisciplinaria especializada en defensa penal de alta complejidad, derecho familiar, civil, corporativo y patrimonial en Lima.</p>
+        <SocialLinks className="mt-6" /></div>
       <div className="md:col-span-3"><h3 className="mb-5 font-serif text-lg !text-white">Navegación</h3>
         <ul className="space-y-3 text-sm">{NAV.map(n => <li key={n.to}><Link className="inline-block transition hover:translate-x-1 hover:text-gold" to={n.to}>{n.label}</Link></li>)}</ul></div>
       <div className="md:col-span-4"><h3 className="mb-5 font-serif text-lg !text-white">Contacto Directo</h3>

@@ -14,6 +14,9 @@ export const SITE = {
   // como variable de entorno PUBLIC_WEB3FORMS_KEY. Sin clave, el formulario envía la consulta por WhatsApp.
   offices: DATA.sedes.map(o => ({ id: o.id, tag: o.etiqueta, name: o.nombre, address: o.direccion, ref: o.referencia, hours: o.horario, map: o.mapa || `https://maps.google.com/?q=${encodeURIComponent(o.direccion)}` })),
 }
+const SOCIAL_NAMES = { facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', x: 'X', youtube: 'YouTube' }
+// Redes sociales: se editan en el panel (Sitio → Redes sociales). Las vacías no se muestran.
+export const SOCIAL = Object.entries(DATA.redes || {}).filter(([, url]) => url && url.trim()).map(([id, url]) => ({ id, url: url.trim(), name: SOCIAL_NAMES[id] || id }))
 export const NAV = [
   { to: '/', label: 'Inicio' }, { to: '/nosotros', label: 'Nosotros', children: [{ to: '/nosotros#quienes', label: '¿Quiénes somos?' }, { to: '/nosotros#equipo', label: 'Nuestro equipo legal' }] }, { to: '/especialidades', label: 'Especialidades' },
   { to: '/blog', label: 'Blog' }, { to: '/contacto', label: 'Contacto' },

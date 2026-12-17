@@ -1,4 +1,4 @@
-import { SITE, SERVICES } from './site.js'
+import { SITE, SERVICES, SOCIAL } from './site.js'
 
 // Datos estructurados (schema.org) para que Google entienda que es un estudio de abogados en Lima.
 // Deben coincidir EXACTAMENTE con la ficha de Google Business Profile (nombre, dirección, teléfono).
@@ -30,8 +30,8 @@ export function localBusinessSchema(baseUrl) {
       opens: '08:30', closes: '19:00',
     }],
     knowsAbout: SERVICES.map(s => s.title),
-    // Cuando existan, agregar aquí las URLs de Facebook, Instagram, TikTok y la ficha de Google Maps:
-    sameAs: [],
+    // Redes sociales cargadas en el panel (ayuda a Google a vincular la marca con sus perfiles)
+    sameAs: SOCIAL.map(s => s.url),
     department: [{
       '@type': 'LegalService',
       name: `${SITE.name} – Sede Cercado de Lima`,
