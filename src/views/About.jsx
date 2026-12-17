@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom'
+import { Link } from '../lib/router'
 import { ArrowRight, Target, Eye, Quote } from 'lucide-react'
-import SEO from '../components/SEO'
 import Reveal from '../components/Reveal'
 import SectionTitle from '../components/SectionTitle'
 import PageHero from '../components/PageHero'
@@ -10,7 +9,6 @@ import { STATS, TEAM, VALUES, IMAGES } from '../config/site'
 export default function About() {
   const { lead, others } = TEAM
   return (<>
-    <SEO title="Nosotros – Nuestro Equipo Legal" description="Conoce al equipo de abogados de Magallanes - Montero: más de 18 años de experiencia en litigios penales, familia y derecho corporativo en Lima." />
     <PageHero ghost="Equipo" title="Conoce a nuestro equipo legal" text="Protegemos los derechos y el patrimonio de nuestros clientes con una práctica jurídica estratégica, implacable y de los más rigurosos estándares éticos." />
 
     <section id="quienes" className="scroll-mt-24 bg-white py-24"><div className="mx-auto grid max-w-6xl items-start gap-14 px-4 lg:grid-cols-5">
@@ -55,7 +53,7 @@ export default function About() {
       <Reveal><div className="relative mt-16 overflow-hidden rounded-sm bg-navy p-12 text-center">
         <Quote className="mx-auto mb-4 text-gold" />
         <blockquote className="mx-auto max-w-3xl font-serif text-2xl italic leading-snug text-white md:text-3xl">“La abogacía no es un simple oficio de formas, sino un sacerdocio cívico donde la libertad y la justicia solo se conquistan con preparación técnica implacable y honor intachable.”</blockquote>
-        <p className="mt-6 text-sm text-gold">Estudio Jurídico Magallanes – Montero (M&M)</p>
+        <p className="mt-6 text-sm text-gold">Abogados & Asociados Magallanes</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><Link to="/contacto" className="btn-gold !rounded-sm">Agendar audiencia privada</Link><Link to="/contacto" className="btn-ghost !rounded-sm">Enviar consulta escrita</Link></div></div></Reveal>
     </div></section>
   </>)

@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '../lib/router'
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 import { ArrowRight, MessageSquare, Phone, Star, Quote, ShieldCheck, Clock, ChevronDown } from 'lucide-react'
-import SEO from '../components/SEO'
 import Reveal from '../components/Reveal'
 import SectionTitle from '../components/SectionTitle'
 import Placeholder from '../components/Placeholder'
@@ -20,7 +19,6 @@ export default function Home() {
   const cur = TESTIMONIALS[t]
 
   return (<>
-    <SEO title="Defensa Legal Sólida y Comprometida en Lima" description="Estudio jurídico especialista en Derecho Penal y de Familia. Atención de emergencias 24/7 en Lima, Perú." />
 
     {/* HERO INMERSIVO: video simulado, asimétrico, borde inferior curvo */}
     <section className="relative isolate min-h-screen overflow-hidden pb-28 pt-40 text-white" style={{ clipPath: 'ellipse(135% 100% at 50% 0%)' }}>
@@ -73,7 +71,7 @@ export default function Home() {
         <p className="font-serif text-[12rem] font-bold leading-[0.8] text-navy md:text-[18rem]"><span className="text-gold-grad"><Counter to={18} prefix="+" /></span></p>
         <p className="mt-2 font-serif text-3xl text-navy md:text-4xl">años defendiendo<br />la <em className="text-bronze">libertad</em> y el patrimonio.</p>
         <div className="bronze-line mt-8 w-40" /></div></Reveal>
-      <Reveal delay={0.15}><p className="leading-relaxed text-slate-500">La defensa en causas de extrema dificultad exige una larga experiencia. M&M Abogados combina la solemnidad del litigio tradicional con la agilidad metodológica contemporánea, con presencia inmediata en sedes fiscales, comisarías y tribunales.</p>
+      <Reveal delay={0.15}><p className="leading-relaxed text-slate-500">La defensa en causas de extrema dificultad exige una larga experiencia. Abogados & Asociados Magallanes combina la solemnidad del litigio tradicional con la agilidad metodológica contemporánea, con presencia inmediata en sedes fiscales, comisarías y tribunales.</p>
         <Link to="/nosotros" className="btn-gold mt-8 !rounded-full !px-8">Conocer al equipo <ArrowRight size={16} /></Link></Reveal></div></section>
 
     {/* ÁREAS: bento asimétrico */}
@@ -83,11 +81,11 @@ export default function Home() {
         {SERVICES.map((s, i) => {
           const span = ['md:col-span-2 md:row-span-2', '', '', 'md:col-span-2', 'md:col-span-2', 'md:col-span-2'][i]; const dark = i === 0
           return (<Reveal key={s.title} delay={(i % 3) * 0.08} className={span}>
-            <Link to="/especialidades" className={`glow group flex h-full flex-col justify-between rounded-3xl border p-7 transition duration-500 hover:-translate-y-1 hover:shadow-lux ${dark ? 'border-gold/30 bg-gradient-to-br from-navy-700 to-navy text-white' : 'border-gray-200 bg-white'}`}>
+            <Link to={`/especialidades/${s.slug}`} className={`glow group flex h-full flex-col justify-between rounded-3xl border p-7 transition duration-500 hover:-translate-y-1 hover:shadow-lux ${dark ? 'border-gold/30 bg-gradient-to-br from-navy-700 to-navy text-white' : 'border-gray-200 bg-white'}`}>
               <s.icon size={dark ? 56 : 36} strokeWidth={1.2} className="text-gold transition duration-500 group-hover:scale-110" />
               <div><h3 className={`font-semibold ${dark ? 'text-4xl !text-white' : 'text-2xl'}`}>{s.title}</h3><p className={`mt-2 text-sm ${dark ? 'max-w-sm text-slate-300' : 'text-slate-500'}`}>{s.text}</p>
                 {dark && <ul className="mt-4 space-y-1 text-sm text-slate-300">{s.items.map(it => <li key={it}>— {it}</li>)}</ul>}
-                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-bronze transition group-hover:gap-4 group-hover:text-gold">Consultar <ArrowRight size={14} /></span></div></Link></Reveal>)})}</div></div></section>
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-bronze transition group-hover:gap-4 group-hover:text-gold">Ver especialidad <ArrowRight size={14} /></span></div></Link></Reveal>)})}</div></div></section>
 
     {/* BANNER INTERMEDIO: urgencia */}
     <section className="relative isolate overflow-hidden py-24 text-white"><VideoBackdrop />

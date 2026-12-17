@@ -1,0 +1,57 @@
+---
+import '../index.css'
+import Header from '../components/Header.jsx'
+import Footer from '../components/Footer.jsx'
+import WhatsAppButton from '../components/WhatsAppButton.jsx'
+import { SITE } from '../config/site.js'
+import { localBusinessSchema } from '../config/schema.js'
+
+const { title, description, image = '/og-image.jpg', type = 'website', schema = [], noindex = false } = Astro.props
+const fullTitle = title.includes('Magallanes') ? title : `${title} | ${SITE.name}`
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site).href
+const ogImage = new URL(image, Astro.site).href
+const gscToken = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION
+const schemas = [localBusinessSchema(Astro.site.href.replace(/\/$/, '')), ...schema]
+---
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {gscToken && <meta name="google-site-verification" content={gscToken} />}
+    <link rel="icon" href="/logo-192.png" />
+    <link rel="apple-touch-icon" href="/logo-192.png" />
+    <meta name="theme-color" content="#0B1F3A" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+
+    {schemas.map(s => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    <script is:inline>
+      // Brillo dorado de las tarjetas `.glow` que sigue al cursor
+      document.addEventListener('mousemove', e => { const el = e.target.closest && e.target.closest('.glow'); if (!el) return; const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px') })
+    </script>
+  </head>
+  <body>
+    <div class="flex min-h-screen flex-col">
+      <Header client:load current={Astro.url.pathname.replace(/\/$/, '') || '/'} />
+      <main class="flex-1"><slot /></main>
+      <Footer />
+      <WhatsAppButton />
+    </div>
+  </body>
+</html>

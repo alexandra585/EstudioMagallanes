@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import ServiceDetail from '../../views/ServiceDetail.jsx'
+import { SERVICES } from '../../config/site.js'
+import { SERVICE_CONTENT } from '../../config/services-content.js'
+import { breadcrumbSchema, faqSchema } from '../../config/schema.js'
+
+export function getStaticPaths() {
+  return SERVICES.map(s => ({ params: { slug: s.slug } }))
+}
+const { slug } = Astro.params
+const s = SERVICES.find(x => x.slug === slug)
+const content = SERVICE_CONTENT[slug]
+const category = s.title.replace('Derecho de ', '').replace('Derecho ', '')
+const posts = (await getCollection('blog', p => !p.data.draft && p.data.category === category)).map(p => ({ slug: p.id, title: p.data.title }))
+const base = Astro.site.href.replace(/\/$/, '')
+const schema = [
+  breadcrumbSchema(base, [['Inicio', '/'], ['Especialidades', '/especialidades'], [s.title, `/especialidades/${slug}`]]),
+  faqSchema(content.faqs),
+]
+---
+<BaseLayout title={content.seoTitle} description={content.description} schema={schema}>
+  <ServiceDetail client:load slug={slug} content={content} posts={posts} />
+</BaseLayout>

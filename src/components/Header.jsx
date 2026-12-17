@@ -1,16 +1,19 @@
 import { useState, useEffect } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, PathContext } from '../lib/router'
 import { Menu, X, Siren, ChevronDown } from 'lucide-react'
 import { NAV } from '../config/site'
 
 export function Logo() {
   return (<Link to="/" className="flex items-center gap-3">
-    <img src="/logo.png" alt="Logo M&M Abogados" className="h-11 w-11 rounded-full object-cover ring-1 ring-gold/50" />
-    <span className="leading-tight"><span className="block font-serif text-xl font-bold text-gold">M&M Abogados</span>
-      <span className="block text-[10px] font-medium uppercase tracking-[0.3em] text-slate-300">Magallanes – Montero</span></span>
+    <img src="/logo-192.png" alt="Logo Abogados & Asociados Magallanes" width="44" height="44" className="h-11 w-11 rounded-full object-cover ring-1 ring-gold/50" />
+    <span className="leading-tight"><span className="block text-[10px] font-medium uppercase tracking-[0.3em] text-slate-300">Abogados &amp; Asociados</span>
+      <span className="block font-serif text-xl font-bold text-gold">Magallanes</span></span>
   </Link>)
 }
-export default function Header() {
+export default function Header({ current = '/' }) {
+  return <PathContext.Provider value={current}><HeaderInner /></PathContext.Provider>
+}
+function HeaderInner() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => { const f = () => setScrolled(window.scrollY > 24); f(); window.addEventListener('scroll', f); return () => window.removeEventListener('scroll', f) }, [])
