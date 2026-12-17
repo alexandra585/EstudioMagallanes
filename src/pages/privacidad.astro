@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { SITE } from '../config/site.js'
+// PLANTILLA: debe ser revisada y aprobada por el estudio antes de publicarse como definitiva.
+---
+<BaseLayout title="Política de Privacidad" description="Cómo Abogados & Asociados Magallanes trata los datos personales enviados a través de este sitio web, conforme a la Ley N.° 29733.">
+  <section class="bg-navy pb-14 pt-36 text-white"><div class="mx-auto max-w-3xl px-4">
+    <h1 class="text-4xl font-semibold !text-white">Política de Privacidad</h1>
+  </div></section>
+  <div class="prose-legal mx-auto max-w-3xl px-4 py-12">
+    <p><strong>{SITE.legalName}</strong> (en adelante, "el Estudio") trata los datos personales que usted nos envía a través de este sitio web conforme a la Ley N.° 29733, Ley de Protección de Datos Personales, y su Reglamento.</p>
+    <h2>¿Qué datos recogemos?</h2>
+    <p>Nombre, teléfono, materia de su consulta y la descripción que usted escriba en el formulario de contacto, o que nos envíe por WhatsApp, teléfono o correo electrónico.</p>
+    <h2>¿Para qué los usamos?</h2>
+    <p>Únicamente para evaluar su consulta legal y contactarlo. No vendemos ni cedemos sus datos a terceros con fines comerciales. Toda la información está protegida por el secreto profesional.</p>
+    <h2>¿Quién más puede procesarlos?</h2>
+    <p>Para recibir los mensajes del formulario usamos proveedores tecnológicos (servicio de envío de formularios y correo electrónico) que solo procesan los datos para hacerlos llegar al Estudio.</p>
+    <h2>¿Por cuánto tiempo los conservamos?</h2>
+    <p>Mientras sea necesario para atender su consulta y, si se convierte en cliente, durante la relación profesional y los plazos que exige la ley.</p>
+    <h2>Sus derechos</h2>
+    <p>Puede ejercer sus derechos de acceso, rectificación, cancelación y oposición escribiendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a> o acudiendo a nuestra sede en {SITE.offices[0].address}. Si considera que no fueron atendidos, puede acudir a la Autoridad Nacional de Protección de Datos Personales.</p>
+  </div>
+</BaseLayout>

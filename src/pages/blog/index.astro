@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Blog from '../../views/Blog.jsx'
+
+const posts = (await getCollection('blog', p => !p.data.draft))
+  .sort((a, b) => b.data.date - a.data.date)
+  .map(p => ({ slug: p.id, title: p.data.title, description: p.data.description, category: p.data.category, date: p.data.date.toISOString(), cover: p.data.cover ?? '' }))
+---
+<BaseLayout title="Blog Legal – Guías de Derecho Penal, Familia e Inmobiliario en Perú" description="Guías claras sobre sus derechos: detenciones, pensión de alimentos, compraventa de inmuebles y más. Escritas por el equipo de Abogados & Asociados Magallanes en Lima.">
+  <Blog client:load posts={posts} />
+</BaseLayout>

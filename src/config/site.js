@@ -1,13 +1,14 @@
 import { Scale, Users, Gavel, Shield, Baby, Briefcase, Building2, Home, BrainCircuit } from 'lucide-react'
 
 export const SITE = {
-  name: 'M&M Abogados', legalName: 'Estudio Jurídico Magallanes - Montero (M&M)', tagline: 'Compromiso y excelencia en cada caso',
-  phone: '912 417 650', phoneRaw: '51912417650', email: 'abogadoasociadomym@gmail.com',
+  name: 'Abogados & Asociados Magallanes', legalName: 'Abogados & Asociados Magallanes-Montero SAC', tagline: 'Compromiso y excelencia en cada caso',
+  phone: '912 417 650', phoneRaw: '51912417650', phone2: '968 243 153', phone2Raw: '51968243153', email: 'abogadoasociadomym@gmail.com',
   whatsapp: 'https://wa.me/51912417650?text=Hola%2C%20necesito%20una%20consulta%20legal%20urgente',
-  adminPassword: 'mm2025', // DEMO: reemplazar por autenticación real (JWT / Supabase / Firebase)
+  // Formulario: crear una clave gratis en https://web3forms.com con el correo del estudio y ponerla en Vercel
+  // como variable de entorno PUBLIC_WEB3FORMS_KEY. Sin clave, el formulario envía la consulta por WhatsApp.
   offices: [
-    { id: 'independencia', tag: 'Sede corporativa', name: 'Sede Principal – Lima Norte (Independencia)', address: 'Av. Carlos Izaguirre N°154 – 3er Piso, Of. 301, Independencia, Lima', ref: 'Frente a la Municipalidad de Independencia', hours: 'Lunes a Viernes: 8:30 am – 7:00 pm | Sábados previa cita', map: 'https://maps.google.com/?q=Av.+Carlos+Izaguirre+154+Independencia+Lima' },
-    { id: 'centro', tag: 'Litigios & Penal', name: 'Sede Centro – Tribunales y Fiscalías', address: 'Cercado de Lima (atención especializada en litigios y casos penales)', ref: 'Contigua al Palacio de Justicia, Ministerio Público y DIRINCRI', hours: 'Cobertura 24 horas para flagrancias e investigaciones urgentes', map: 'https://maps.google.com/?q=Palacio+de+Justicia+Lima' },
+    { id: 'independencia', tag: 'Sede corporativa', name: 'Sede Principal – Lima Norte (Independencia)', address: 'Av. Carlos Izaguirre N.° 154, 3.er piso, Of. 301, Independencia, Lima', ref: 'Frente a la Municipalidad de Independencia', hours: 'Lunes a Viernes: 8:30 am – 7:00 pm | Sábados previa cita', map: 'https://maps.google.com/?q=Av.+Carlos+Izaguirre+154+Independencia+Lima' },
+    { id: 'cercado', tag: 'Litigios & Penal', name: 'Sede Centro – Tribunales y Fiscalías', address: 'Jr. Paraguay N.° 400, Of. 206, Cercado de Lima', ref: 'Esquina con Av. España, cerca al Palacio de Justicia y Ministerio Público', hours: 'Cobertura 24 horas para flagrancias e investigaciones urgentes', map: 'https://maps.google.com/?q=Jr.+Paraguay+400+Cercado+de+Lima' },
   ],
 }
 export const NAV = [
@@ -21,12 +22,12 @@ export const PILLARS = [
   { icon: Gavel, title: 'Resultados Contundentes', text: 'Historial comprobable de sobreseimientos, absoluciones, convenios de tenencia favorables y resguardo contractual de patrimonios.' },
 ]
 export const SERVICES = [
-  { icon: Shield, title: 'Derecho Penal', badge: 'Urgencia 24/7', text: 'Defensa técnica ante detenciones policiales, comparecencias, apelaciones de prisión preventiva y juicios orales.', items: ['Intervención inmediata en sede fiscal y comisarías', 'Cesación y apelación de prisión preventiva', 'Delitos patrimoniales, estafas y lavado de activos'] },
-  { icon: Baby, title: 'Derecho de Familia', badge: 'Civil & Familiar', text: 'Resolución integral de conflictos filiales, salvaguardando el interés superior del menor.', items: ['Divorcios por causal y mutuo acuerdo', 'Fijación, aumento y exoneración de pensión', 'Tenencia exclusiva y régimen de visitas'] },
-  { icon: Scale, title: 'Derecho Civil', badge: 'Patrimonial', text: 'Patrocinio en disputas contractuales complejas, defensa de derechos reales y recuperación de acreencias.', items: ['Desalojos judiciales y notariales', 'Sucesiones intestadas y partición judicial', 'Demandas por indemnización de daños'] },
-  { icon: Briefcase, title: 'Derecho Laboral', badge: 'Relaciones laborales', text: 'Defensa estratégica de derechos del trabajador y blindaje corporativo ante fiscalizaciones.', items: ['Reposición por despido arbitrario o nulo', 'Liquidación de beneficios sociales y CTS', 'Representación ante SUNAFIL'] },
-  { icon: Building2, title: 'Derecho Corporativo', badge: 'Empresarial', text: 'Asesoramiento societario integral para garantizar estabilidad operativa y cumplimiento regulatorio.', items: ['Constitución de SAC, SRL y reorganizaciones', 'Pactos de socios y contratos mercantiles', 'Propiedad intelectual ante INDECOPI'] },
-  { icon: Home, title: 'Derecho Inmobiliario', badge: 'Registral & Notarial', text: 'Saneamiento físico-legal de activos, auditoría registral y transacciones de bienes raíces.', items: ['Due diligence registral (SUNARP)', 'Prescripción adquisitiva de dominio', 'Minutas de compraventa y fideicomisos'] },
+  { slug: 'derecho-penal', icon: Shield, title: 'Derecho Penal', badge: 'Urgencia 24/7', text: 'Defensa técnica ante detenciones policiales, comparecencias, apelaciones de prisión preventiva y juicios orales.', items: ['Intervención inmediata en sede fiscal y comisarías', 'Cesación y apelación de prisión preventiva', 'Delitos patrimoniales, estafas y lavado de activos'] },
+  { slug: 'derecho-de-familia', icon: Baby, title: 'Derecho de Familia', badge: 'Civil & Familiar', text: 'Resolución integral de conflictos filiales, salvaguardando el interés superior del menor.', items: ['Divorcios por causal y mutuo acuerdo', 'Fijación, aumento y exoneración de pensión', 'Tenencia exclusiva y régimen de visitas'] },
+  { slug: 'derecho-civil', icon: Scale, title: 'Derecho Civil', badge: 'Patrimonial', text: 'Patrocinio en disputas contractuales complejas, defensa de derechos reales y recuperación de acreencias.', items: ['Desalojos judiciales y notariales', 'Sucesiones intestadas y partición judicial', 'Demandas por indemnización de daños'] },
+  { slug: 'derecho-laboral', icon: Briefcase, title: 'Derecho Laboral', badge: 'Relaciones laborales', text: 'Defensa estratégica de derechos del trabajador y blindaje corporativo ante fiscalizaciones.', items: ['Reposición por despido arbitrario o nulo', 'Liquidación de beneficios sociales y CTS', 'Representación ante SUNAFIL'] },
+  { slug: 'derecho-corporativo', icon: Building2, title: 'Derecho Corporativo', badge: 'Empresarial', text: 'Asesoramiento societario integral para garantizar estabilidad operativa y cumplimiento regulatorio.', items: ['Constitución de SAC, SRL y reorganizaciones', 'Pactos de socios y contratos mercantiles', 'Propiedad intelectual ante INDECOPI'] },
+  { slug: 'derecho-inmobiliario', icon: Home, title: 'Derecho Inmobiliario', badge: 'Registral & Notarial', text: 'Saneamiento físico-legal de activos, auditoría registral y transacciones de bienes raíces.', items: ['Due diligence registral (SUNARP)', 'Prescripción adquisitiva de dominio', 'Minutas de compraventa y fideicomisos'] },
 ]
 export const STEPS = [
   { n: '01', k: 'Fase inicial', t: 'Diagnóstico Crítico', d: 'Análisis minucioso de actuados en un lapso inferior a 24 horas para definir viabilidad jurídica.' },
@@ -53,14 +54,8 @@ export const VALUES = [
   { t: 'Firmeza y Coraje', d: 'Defensa enérgica en salas de audiencia frente a cualquier contraparte o presión externa.' },
   { t: 'Transparencia Total', d: 'Diagnósticos realistas y evaluación honesta de probabilidades desde la primera consulta.' },
 ]
-export const CATEGORIES = ['Todas', 'Penal', 'Familia', 'Inmobiliario', 'Corporativo']
+export const CATEGORIES = ['Todas', 'Penal', 'Familia', 'Civil', 'Laboral', 'Corporativo', 'Inmobiliario']
 export const CASE_TYPES = ['Derecho Penal', 'Derecho de Familia', 'Derecho Civil', 'Derecho Laboral', 'Derecho Corporativo', 'Derecho Inmobiliario']
-export const INITIAL_POSTS = [
-  { id: 1, title: '¿Qué hacer ante una detención arbitraria? Conoce tus derechos', category: 'Penal', date: '2024-10-15', status: 'Publicado', cover: '', excerpt: 'Guía procesal sobre las primeras 24 horas tras una intervención policial: derecho a guardar silencio y comunicación inmediata con un abogado.', content: '' },
-  { id: 2, title: 'Pensión de alimentos en Lima: criterios de cálculo y medidas cautelares', category: 'Familia', date: '2024-11-02', status: 'Publicado', cover: '', excerpt: 'Cómo fijar o aumentar una pensión alimentaria, los documentos probatorios indispensables y la asignación anticipada.', content: '' },
-  { id: 3, title: 'Claves para un saneamiento de títulos y compraventa segura de inmuebles', category: 'Inmobiliario', date: '2024-11-28', status: 'Publicado', cover: '', excerpt: 'Análisis de partidas registrales en SUNARP, prevención de gravámenes ocultos y cláusulas de blindaje patrimonial.', content: '' },
-  { id: 4, title: 'Compliance empresarial y prevención de contingencias penales para socios', category: 'Corporativo', date: '2024-12-10', status: 'Borrador', cover: '', excerpt: 'Protocolos de cumplimiento normativo y blindaje de responsabilidad de administradores ante fiscalizaciones.', content: '' },
-]
 
 // Pegue aquí URLs reales (o rutas en /public). Vacío = placeholder elegante.
 export const IMAGES = { heroVideo: '', hero: '', about: '', room: '', team: '', contactMap: '' }
