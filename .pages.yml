@@ -1,0 +1,76 @@
+# Panel de contenido: https://app.pagescms.org (entrar con GitHub y elegir este repositorio)
+media:
+  input: public/fotos
+  output: /fotos
+
+content:
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/content/blog
+    filename: '{primary}.md'
+    view:
+      fields: [title, category, date, draft]
+    fields:
+      - { name: title, label: Título, type: string, required: true }
+      - { name: description, label: Resumen (aparece en Google), type: text, required: true }
+      - name: category
+        label: Categoría
+        type: select
+        required: true
+        options:
+          values: [Penal, Familia, Civil, Laboral, Corporativo, Inmobiliario]
+      - { name: date, label: Fecha, type: date, required: true }
+      - { name: cover, label: Imagen de portada, type: image }
+      - { name: draft, label: Borrador (no se publica), type: boolean, default: false }
+      - { name: body, label: Contenido, type: rich-text }
+
+  - name: sitio
+    label: Datos del sitio
+    type: file
+    path: src/data/sitio.json
+    fields:
+      - name: contacto
+        label: Contacto
+        type: object
+        fields:
+          - { name: telefono, label: Teléfono / WhatsApp principal, type: string, required: true }
+          - { name: whatsapp2, label: Segundo WhatsApp, type: string }
+          - { name: correo, label: Correo, type: string, required: true }
+          - { name: mensajeWhatsapp, label: Mensaje inicial de WhatsApp, type: string }
+      - name: sedes
+        label: Sedes
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Identificador (sin espacios, ej. independencia)", type: string, required: true }
+          - { name: etiqueta, label: Etiqueta, type: string }
+          - { name: nombre, label: Nombre de la sede, type: string, required: true }
+          - { name: direccion, label: Dirección, type: string, required: true }
+          - { name: referencia, label: Referencia, type: string }
+          - { name: horario, label: Horario, type: string }
+          - { name: mapa, label: Enlace de Google Maps, type: string }
+      - name: fotos
+        label: Fotos generales
+        type: object
+        fields:
+          - { name: portada, label: Foto de la portada (arco), type: image }
+          - { name: fondoPilares, label: Foto de fondo (sección pilares), type: image }
+      - name: equipo
+        label: Equipo legal
+        type: object
+        list: true
+        fields:
+          - { name: nombre, label: Nombre, type: string, required: true }
+          - { name: cargo, label: Cargo, type: string }
+          - { name: etiqueta, label: Etiqueta, type: string }
+          - { name: descripcion, label: Descripción, type: text }
+          - { name: foto, label: Foto, type: image }
+      - name: testimonios
+        label: Testimonios
+        type: object
+        list: true
+        fields:
+          - { name: nombre, label: Nombre, type: string, required: true }
+          - { name: caso, label: Tipo de caso, type: string }
+          - { name: texto, label: Testimonio, type: text, required: true }

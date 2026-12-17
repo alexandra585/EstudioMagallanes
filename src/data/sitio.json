@@ -1,0 +1,79 @@
+{
+  "contacto": {
+    "telefono": "912 417 650",
+    "whatsapp2": "968 243 153",
+    "correo": "abogadoasociadomym@gmail.com",
+    "mensajeWhatsapp": "Hola, necesito una consulta legal urgente"
+  },
+  "sedes": [
+    {
+      "id": "independencia",
+      "etiqueta": "Sede corporativa",
+      "nombre": "Sede Principal – Lima Norte (Independencia)",
+      "direccion": "Av. Carlos Izaguirre N.° 154, 3.er piso, Of. 301, Independencia, Lima",
+      "referencia": "Frente a la Municipalidad de Independencia",
+      "horario": "Lunes a Viernes: 8:30 am – 7:00 pm | Sábados previa cita",
+      "mapa": "https://maps.google.com/?q=Av.+Carlos+Izaguirre+154+Independencia+Lima"
+    },
+    {
+      "id": "cercado",
+      "etiqueta": "Litigios & Penal",
+      "nombre": "Sede Centro – Tribunales y Fiscalías",
+      "direccion": "Jr. Paraguay N.° 400, Of. 206, Cercado de Lima",
+      "referencia": "Esquina con Av. España, cerca al Palacio de Justicia y Ministerio Público",
+      "horario": "Cobertura 24 horas para flagrancias e investigaciones urgentes",
+      "mapa": "https://maps.google.com/?q=Jr.+Paraguay+400+Cercado+de+Lima"
+    }
+  ],
+  "fotos": {
+    "portada": "/fotos/foto1.jpg",
+    "fondoPilares": "/fotos/foto5.jpg"
+  },
+  "equipo": [
+    {
+      "nombre": "Dr. Magallanes",
+      "cargo": "Socio Fundador – Especialista Penal",
+      "etiqueta": "Socio principal",
+      "descripcion": "Más de 18 años de trayectoria en litigios penales de alta complejidad, defensas constitucionales y flagrancias en Lima y a nivel nacional.",
+      "foto": "/fotos/foto1.jpg"
+    },
+    {
+      "nombre": "Dra. Patricia Montero",
+      "cargo": "Socia – Derecho de Familia y Civil",
+      "etiqueta": "Socia",
+      "descripcion": "Especialista en litigación civil, sucesiones, régimen de tenencia y procesos de alimentos con enfoque de alta protección patrimonial.",
+      "foto": "/fotos/foto2.jpg"
+    },
+    {
+      "nombre": "Dr. Fernando Salazar",
+      "cargo": "Abogado Asociado – Corporativo y Laboral",
+      "etiqueta": "Asociado",
+      "descripcion": "Asesor empresarial enfocado en prevención de riesgos, saneamiento societario y defensa en fiscalizaciones laborales.",
+      "foto": "/fotos/foto3.jpg"
+    },
+    {
+      "nombre": "Dra. Lucía Mendoza",
+      "cargo": "Abogada Litigante – Procesal y Penal",
+      "etiqueta": "Litigante",
+      "descripcion": "Especialista en medidas cautelares, apelaciones y acompañamiento técnico en sede fiscal y judicial.",
+      "foto": "/fotos/foto4.jpg"
+    }
+  ],
+  "testimonios": [
+    {
+      "nombre": "Carlos M.",
+      "caso": "Caso penal",
+      "texto": "Lograron resolver mi caso penal con gran profesionalismo y rapidez. Excelente trato humano y acompañamiento en cada audiencia."
+    },
+    {
+      "nombre": "Mariana R.",
+      "caso": "Derecho de familia",
+      "texto": "Su asesoría en mi proceso familiar y régimen de tenencia fue impecable. Muy agradecida por la firmeza y empatía con que defendieron los derechos de mis hijos."
+    },
+    {
+      "nombre": "Ing. Jorge L.",
+      "caso": "Asesoría corporativa",
+      "texto": "Resolvieron una contingencia corporativa y contractual compleja salvaguardando el patrimonio de nuestra empresa. Rigor técnico de primer nivel."
+    }
+  ]
+}
