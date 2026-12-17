@@ -12,8 +12,11 @@ import { PILLARS, SERVICES, TESTIMONIALS, SITE, IMAGES, CLIENTS } from '../confi
 
 export default function Home() {
   const { scrollY } = useScroll()
-  const yArch = useTransform(scrollY, [0, 700], [0, -70])
-  const yText = useTransform(scrollY, [0, 700], [0, 60])
+  // Parallax solo en pantallas grandes: en celular el texto y el arco van apilados y se encimarían
+  const [wide, setWide] = useState(false)
+  useEffect(() => { const mq = window.matchMedia('(min-width: 1024px)'); const f = () => setWide(mq.matches); f(); mq.addEventListener('change', f); return () => mq.removeEventListener('change', f) }, [])
+  const yArch = useTransform(scrollY, [0, 700], wide ? [0, -70] : [0, 0])
+  const yText = useTransform(scrollY, [0, 700], wide ? [0, 60] : [0, 0])
   const [t, setT] = useState(0)
   useEffect(() => { const id = setInterval(() => setT(x => (x + 1) % TESTIMONIALS.length), 7000); return () => clearInterval(id) }, [])
   const cur = TESTIMONIALS[t]
@@ -40,7 +43,7 @@ export default function Home() {
         <motion.div style={{ y: yArch }} className="relative mx-auto w-full max-w-[18rem] sm:max-w-sm lg:col-span-5 lg:max-w-none">
           <div className="relative">
             <div className="absolute -inset-3 rounded-t-[999px] rounded-b-[2rem] border border-gold/40" />
-            <Placeholder src={IMAGES.about} label="Abogado del estudio" className="aspect-[3/4] w-full rounded-t-[999px] rounded-b-[2rem] object-[60%_center]" />
+            <Placeholder src={IMAGES.about} label="Abogado del estudio" className="aspect-[3/4] w-full rounded-t-[999px] rounded-b-[2rem] object-[center_top]" />
             <div className="absolute inset-0 rounded-t-[999px] rounded-b-[2rem] bg-gradient-to-t from-navy/70 via-transparent to-transparent" /></div>
           <div className="glass-card animate-floaty absolute -left-4 bottom-10 hidden rounded-2xl p-4 sm:block md:-left-12">
             <ShieldCheck className="text-gold" size={22} /><p className="mt-2 text-sm font-semibold text-white">Colegiatura CAL vigente</p></div>
