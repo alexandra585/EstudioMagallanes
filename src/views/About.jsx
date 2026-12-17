@@ -4,7 +4,7 @@ import Reveal from '../components/Reveal'
 import SectionTitle from '../components/SectionTitle'
 import PageHero from '../components/PageHero'
 import Placeholder from '../components/Placeholder'
-import { STATS, TEAM, VALUES, IMAGES } from '../config/site'
+import { STATS, TEAM, VALUES, IMAGES, TEAM_PHOTOS } from '../config/site'
 
 export default function About() {
   const { lead, others } = TEAM
@@ -42,7 +42,7 @@ export default function About() {
             <Link to="/contacto" className="mt-6 inline-flex items-center gap-2 border-b border-gold pb-1 text-sm font-semibold text-navy transition hover:gap-4">Contactar <ArrowRight size={14} /></Link></div></article></Reveal>
         <div className="space-y-4">
           {others.map((m, i) => (<Reveal key={m.name} delay={i * 0.1}><article className="glow group flex gap-5 rounded-3xl bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lux">
-            <Placeholder label={m.name} className="h-36 w-28 shrink-0 sm:w-36" />
+            <Placeholder src={TEAM_PHOTOS[i]} label={m.name} className="h-36 w-28 shrink-0 object-top sm:w-36" />
             <div className="py-1"><span className="text-xs text-bronze">{m.tag}</span><h3 className="text-xl font-semibold">{m.name}</h3><p className="text-xs font-semibold text-slate-400">{m.role}</p>
               <p className="mt-2 text-sm text-slate-500">{m.text}</p></div></article></Reveal>))}</div></div></div></section>
 
