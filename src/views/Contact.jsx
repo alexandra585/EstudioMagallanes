@@ -29,8 +29,8 @@ export default function Contact() {
     <PageHero ghost="Contacto" title={<>Atención directa y <em className="text-gold">confidencial</em></>} text="Absoluta reserva, rigor técnico y presencia inmediata en nuestras sedes de Lima Metropolitana y tribunales." />
 
     {/* Mapa ancho */}
-    <section className="bg-white"><iframe title="Mapa de la sede principal" src={`https://www.google.com/maps?q=${encodeURIComponent(SITE.offices[0].address)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[340px] w-full border-0 md:h-[420px]" />
-      <div className="relative z-10 mx-auto -mt-20 grid max-w-6xl gap-5 px-4 md:grid-cols-3">
+    <section className="bg-white"><iframe title="Mapa de la sede principal" src={`https://www.google.com/maps?q=${encodeURIComponent(SITE.offices[0].address)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[260px] w-full border-0 md:h-[420px]" />
+      <div className="relative z-10 mx-auto -mt-10 grid max-w-6xl gap-4 px-4 md:-mt-20 md:grid-cols-3 md:gap-5">
         {[[Phone, 'WhatsApp 24 h', `${SITE.phone} · ${SITE.phone2}`, `tel:+${SITE.phoneRaw}`], [Mail, 'Correo institucional', SITE.email, `mailto:${SITE.email}`], [Clock, 'Horario de oficina', 'L–V 8:30 am – 7:00 pm', null]].map(([I, t, v, h], i) => (
           <Reveal key={t} delay={i * 0.1}><a href={h || undefined} className="block h-full rounded-sm border-t-2 border-gold bg-white p-6 text-center shadow-lux transition hover:-translate-y-1">
             <I className="mx-auto text-gold" size={26} strokeWidth={1.5} /><p className="mt-3 text-xs text-slate-400">{t}</p><b className="mt-1 block truncate font-serif text-lg text-navy">{v}</b></a></Reveal>))}</div></section>

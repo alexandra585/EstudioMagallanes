@@ -15,7 +15,7 @@ export const NAV = [
   { to: '/', label: 'Inicio' }, { to: '/nosotros', label: 'Nosotros', children: [{ to: '/nosotros#quienes', label: '¿Quiénes somos?' }, { to: '/nosotros#equipo', label: 'Nuestro equipo legal' }] }, { to: '/especialidades', label: 'Especialidades' },
   { to: '/blog', label: 'Blog' }, { to: '/contacto', label: 'Contacto' },
 ]
-export const STATS = [{ v: '+18', l: 'Años de litigio' }, { v: 'CAL', l: 'Colegiatura vigente' }, { v: '98%', l: 'Causas favorables' }, { v: '24/7', l: 'Respuesta penal' }]
+export const STATS = [{ v: '+18', l: 'Años de litigio' }, { v: 'CAL', l: 'Colegiatura vigente' }, { v: '2', l: 'Sedes en Lima' }, { v: '24/7', l: 'Respuesta penal' }]
 export const PILLARS = [
   { icon: BrainCircuit, title: 'Compromiso Estratégico', text: 'Diseñamos teorías del caso con rigor científico y procesal. No improvisamos: cada argumento y recurso responde a una arquitectura defensiva blindada.' },
   { icon: Users, title: 'Trato Humano', text: 'Comprendemos el impacto emocional de cada controversia. Brindamos contención honesta, comunicación continua y transparencia sobre las posibilidades reales de su expediente.' },
@@ -58,5 +58,7 @@ export const CATEGORIES = ['Todas', 'Penal', 'Familia', 'Civil', 'Laboral', 'Cor
 export const CASE_TYPES = ['Derecho Penal', 'Derecho de Familia', 'Derecho Civil', 'Derecho Laboral', 'Derecho Corporativo', 'Derecho Inmobiliario']
 
 // Pegue aquí URLs reales (o rutas en /public). Vacío = placeholder elegante.
-export const IMAGES = { heroVideo: '', hero: '', about: '', room: '', team: '', contactMap: '' }
+// PROTOTIPO: fotos referenciales. Reemplazarlas por fotos reales del equipo y la oficina antes de publicar.
+export const IMAGES = { heroVideo: '', hero: '', about: '/fotos/referencial-1.jpg', room: '/fotos/referencial-5.jpg', team: '/fotos/referencial-1.jpg', contactMap: '' }
+export const TEAM_PHOTOS = ['/fotos/referencial-2.jpg', '/fotos/referencial-3.jpg', '/fotos/referencial-4.jpg']
 export const CLIENTS = ['Sector Corporativo', 'Inmobiliarias', 'Familias', 'Constructoras', 'Comercio', 'Salud']

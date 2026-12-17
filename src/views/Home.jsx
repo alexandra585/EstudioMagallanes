@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from '../lib/router'
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
-import { ArrowRight, MessageSquare, Phone, Star, Quote, ShieldCheck, Clock, ChevronDown } from 'lucide-react'
+import { ArrowRight, MessageSquare, Phone, Star, Quote, ShieldCheck, MapPin } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import SectionTitle from '../components/SectionTitle'
 import Placeholder from '../components/Placeholder'
@@ -20,35 +20,42 @@ export default function Home() {
 
   return (<>
 
-    {/* HERO INMERSIVO: video simulado, asimétrico, borde inferior curvo */}
-    <section className="relative isolate min-h-screen overflow-hidden pb-28 pt-40 text-white" style={{ clipPath: 'ellipse(135% 100% at 50% 0%)' }}>
+    {/* HERO: texto y botones visibles al cargar; foto en arco; cifras verificables */}
+    <section className="relative isolate overflow-hidden pb-20 pt-32 text-white md:pb-28 md:pt-40 lg:min-h-[92vh]" style={{ clipPath: 'ellipse(135% 100% at 50% 0%)' }}>
       <VideoBackdrop />
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-12">
         <motion.div style={{ y: yText }} className="lg:col-span-7">
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }} className="glass-card inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs text-slate-200">
-            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative h-2 w-2 rounded-full bg-emerald-400" /></span>Abogados de guardia · Lima, Perú</motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.15, ease: 'easeOut' }} className="mt-8 font-semibold leading-[0.9] !text-white">
-            <span className="text-gold-grad block text-[19vw] sm:text-[9.5rem] lg:text-[11rem]">Defensa</span>
-            <span className="mt-4 block max-w-xl font-serif text-3xl font-medium leading-tight md:text-5xl">legal sólida y comprometida en <em className="text-gold">Lima</em></span></motion.h1>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 1 }} className="mt-8 max-w-lg text-lg leading-relaxed text-slate-300">Expertos en Derecho Penal y Familia. Patrocinio implacable ante todas las instancias judiciales del país.</motion.p>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }} className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Link to="/contacto" className="btn-gold !rounded-full !px-8 !py-4 shadow-gold">Agendar consulta inmediata <ArrowRight size={16} /></Link>
-            <a href={`tel:+${SITE.phoneRaw}`} className="btn-ghost !rounded-full !px-8 !py-4 backdrop-blur"><Phone size={16} /> {SITE.phone}</a></motion.div>
+          <div className="glass-card inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs text-slate-200">
+            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative h-2 w-2 rounded-full bg-emerald-400" /></span>Abogados de guardia 24 h · Lima</div>
+          <h1 className="mt-6 font-serif text-[2.6rem] font-semibold leading-[1.05] !text-white sm:text-6xl lg:text-[4.1rem]">Defensa legal <em className="text-gold-grad">sólida</em><br className="hidden sm:block" /> y comprometida en Lima</h1>
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-slate-300 md:text-lg">Derecho penal, familia, civil y laboral. Atención inmediata en comisarías y fiscalías de Lima Norte y Cercado.</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link to="/contacto" className="btn-gold !rounded-full !px-8 !py-4 shadow-gold">Agendar consulta <ArrowRight size={16} /></Link>
+            <a href={`tel:+${SITE.phoneRaw}`} className="btn-ghost hidden !rounded-full !px-8 !py-4 backdrop-blur sm:inline-flex"><Phone size={16} /> {SITE.phone}</a></div>
+          <dl className="mt-10 grid max-w-md grid-cols-3 gap-4">
+            {[['+18', 'años de experiencia'], [String(SITE.offices.length), 'sedes en Lima'], ['24/7', 'urgencias penales']].map(([v, l]) => (
+              <div key={l}><dt className="sr-only">{l}</dt><dd className="font-serif text-3xl text-gold md:text-4xl">{v}</dd><p className="text-[11px] uppercase tracking-wider text-slate-400">{l}</p></div>))}</dl>
         </motion.div>
 
-        {/* Arco + tarjetas de cristal flotantes */}
-        <motion.div style={{ y: yArch }} className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
-          <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, delay: 0.3 }} className="relative">
+        <motion.div style={{ y: yArch }} className="relative mx-auto w-full max-w-[18rem] sm:max-w-sm lg:col-span-5 lg:max-w-none">
+          <div className="relative">
             <div className="absolute -inset-3 rounded-t-[999px] rounded-b-[2rem] border border-gold/40" />
-            <Placeholder src={IMAGES.about} label="Dr. Magallanes" className="aspect-[3/4] w-full rounded-t-[999px] rounded-b-[2rem]" />
-            <div className="absolute inset-0 rounded-t-[999px] rounded-b-[2rem] bg-gradient-to-t from-navy/70 via-transparent to-transparent" /></motion.div>
-          <div className="glass-card animate-floaty absolute -left-4 top-1/4 rounded-2xl p-4 md:-left-12">
-            <ShieldCheck className="text-gold" size={22} /><p className="mt-2 font-serif text-3xl text-white"><Counter to={98} suffix="%" /></p><p className="text-xs text-slate-300">resoluciones clave</p></div>
-          <div className="glass-card absolute -right-3 bottom-16 rounded-2xl p-4 md:-right-8" style={{ animation: 'floaty 7s ease-in-out 1s infinite' }}>
-            <Clock className="text-gold" size={22} /><p className="mt-2 font-serif text-3xl text-white">24/7</p><p className="text-xs text-slate-300">flagrancias y fiscalía</p></div>
+            <Placeholder src={IMAGES.about} label="Abogado del estudio" className="aspect-[3/4] w-full rounded-t-[999px] rounded-b-[2rem] object-[60%_center]" />
+            <div className="absolute inset-0 rounded-t-[999px] rounded-b-[2rem] bg-gradient-to-t from-navy/70 via-transparent to-transparent" /></div>
+          <div className="glass-card animate-floaty absolute -left-4 bottom-10 hidden rounded-2xl p-4 sm:block md:-left-12">
+            <ShieldCheck className="text-gold" size={22} /><p className="mt-2 text-sm font-semibold text-white">Colegiatura CAL vigente</p></div>
         </motion.div>
       </div>
-      <a href="#pilares" aria-label="Bajar" className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-gold/70"><ChevronDown /></a>
+    </section>
+
+    {/* FRANJA DE SEDES */}
+    <section aria-label="Nuestras sedes" className="relative z-10 mx-auto -mt-6 max-w-6xl px-4">
+      <div className="grid overflow-hidden rounded-3xl bg-white shadow-lux md:grid-cols-3">
+        {SITE.offices.map(o => (<a key={o.id} href={`/contacto#${o.id}`} className="group flex gap-3 border-b border-gray-100 p-5 transition hover:bg-gray-50 md:border-b-0 md:border-r">
+          <MapPin className="mt-0.5 shrink-0 text-gold" size={20} /><span><b className="block font-serif text-lg text-navy">{o.name.split(' – ')[0].replace('Principal', 'Independencia').replace('Centro', 'Cercado de Lima')}</b><span className="text-sm text-slate-500">{o.address}</span></span></a>))}
+        <a href={SITE.whatsapp} target="_blank" rel="noreferrer" className="flex gap-3 p-5 transition hover:bg-gray-50">
+          <MessageSquare className="mt-0.5 shrink-0 text-gold" size={20} /><span><b className="block font-serif text-lg text-navy">WhatsApp 24 h</b><span className="text-sm text-slate-500">{SITE.phone} · {SITE.phone2}</span></span></a>
+      </div>
     </section>
 
     <Marquee words={['Libertad', 'Familia', 'Patrimonio', 'Honor']} />
