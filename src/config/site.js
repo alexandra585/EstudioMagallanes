@@ -58,7 +58,8 @@ export const CATEGORIES = ['Todas', 'Penal', 'Familia', 'Civil', 'Laboral', 'Cor
 export const CASE_TYPES = ['Derecho Penal', 'Derecho de Familia', 'Derecho Civil', 'Derecho Laboral', 'Derecho Corporativo', 'Derecho Inmobiliario']
 
 // Pegue aquí URLs reales (o rutas en /public). Vacío = placeholder elegante.
-// PROTOTIPO: fotos referenciales. Reemplazarlas por fotos reales del equipo y la oficina antes de publicar.
-export const IMAGES = { heroVideo: '', hero: '', about: '/fotos/referencial-1.jpg', room: '/fotos/referencial-5.jpg', team: '/fotos/referencial-1.jpg', contactMap: '' }
-export const TEAM_PHOTOS = ['/fotos/referencial-2.jpg', '/fotos/referencial-3.jpg', '/fotos/referencial-4.jpg']
+// FOTOS: subir las fotos reales a public/fotos/ y poner aquí sus rutas (ej. '/fotos/equipo.jpg').
+// Vacío = se muestra el fondo decorativo azul y dorado.
+export const IMAGES = { heroVideo: '', hero: '', about: '', room: '', team: '', contactMap: '' }
+export const TEAM_PHOTOS = ['', '', '']
 export const CLIENTS = ['Sector Corporativo', 'Inmobiliarias', 'Familias', 'Constructoras', 'Comercio', 'Salud']
