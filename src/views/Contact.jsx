@@ -2,9 +2,10 @@ import { useState } from 'react'
 
 const KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY
 import { MapPin, Clock, Navigation, Phone, Mail, ExternalLink, ShieldCheck, ArrowRight, CheckCircle2, AlertTriangle } from 'lucide-react'
+import SocialLinks from '../components/SocialLinks'
 import Reveal from '../components/Reveal'
 import PageHero from '../components/PageHero'
-import { CASE_TYPES, SITE } from '../config/site'
+import { CASE_TYPES, SITE, SOCIAL } from '../config/site'
 
 export default function Contact() {
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
@@ -33,7 +34,8 @@ export default function Contact() {
       <div className="relative z-10 mx-auto -mt-10 grid max-w-6xl gap-4 px-4 md:-mt-20 md:grid-cols-3 md:gap-5">
         {[[Phone, 'WhatsApp 24 h', `${SITE.phone} · ${SITE.phone2}`, `tel:+${SITE.phoneRaw}`], [Mail, 'Correo institucional', SITE.email, `mailto:${SITE.email}`], [Clock, 'Horario de oficina', 'L–V 8:30 am – 7:00 pm', null]].map(([I, t, v, h], i) => (
           <Reveal key={t} delay={i * 0.1}><a href={h || undefined} className="block h-full rounded-sm border-t-2 border-gold bg-white p-6 text-center shadow-lux transition hover:-translate-y-1">
-            <I className="mx-auto text-gold" size={26} strokeWidth={1.5} /><p className="mt-3 text-xs text-slate-400">{t}</p><b className="mt-1 block truncate font-serif text-lg text-navy">{v}</b></a></Reveal>))}</div></section>
+            <I className="mx-auto text-gold" size={26} strokeWidth={1.5} /><p className="mt-3 text-xs text-slate-400">{t}</p><b className="mt-1 block truncate font-serif text-lg text-navy">{v}</b></a></Reveal>))}</div>
+      {SOCIAL.length > 0 && <div className="mx-auto mt-8 flex max-w-6xl flex-col items-center gap-3 px-4"><p className="text-xs uppercase tracking-[0.2em] text-slate-400">Síganos en redes</p><SocialLinks /></div>}</section>
 
     <section className="bg-white py-20"><div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-5">
       <Reveal className="lg:col-span-3"><div className="rounded-3xl border border-gray-100 bg-white p-8 shadow-lux md:p-10">

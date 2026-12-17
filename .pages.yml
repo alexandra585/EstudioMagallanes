@@ -38,6 +38,16 @@ content:
           - { name: whatsapp2, label: Segundo WhatsApp, type: string }
           - { name: correo, label: Correo, type: string, required: true }
           - { name: mensajeWhatsapp, label: Mensaje inicial de WhatsApp, type: string }
+      - name: redes
+        label: Redes sociales (deje vacío lo que aún no exista)
+        type: object
+        fields:
+          - { name: facebook, label: Facebook (enlace completo), type: string }
+          - { name: instagram, label: Instagram (enlace completo), type: string }
+          - { name: tiktok, label: TikTok (enlace completo), type: string }
+          - { name: linkedin, label: LinkedIn de empresa (enlace completo), type: string }
+          - { name: x, label: X / Twitter (enlace completo), type: string }
+          - { name: youtube, label: YouTube (enlace completo), type: string }
       - name: sedes
         label: Sedes
         type: object
