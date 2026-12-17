@@ -1,15 +1,18 @@
 import { Scale, Users, Gavel, Shield, Baby, Briefcase, Building2, Home, BrainCircuit } from 'lucide-react'
 
+// Los datos editables (contacto, sedes, fotos, equipo y testimonios) están en src/data/sitio.json
+// y se cambian desde el panel Pages CMS (app.pagescms.org).
+import DATA from '../data/sitio.json'
+const raw = t => '51' + String(t).replace(/\D/g, '').replace(/^51/, '')
+const C = DATA.contacto
+
 export const SITE = {
   name: 'Abogados & Asociados Magallanes', legalName: 'Abogados & Asociados Magallanes-Montero SAC', tagline: 'Compromiso y excelencia en cada caso',
-  phone: '912 417 650', phoneRaw: '51912417650', phone2: '968 243 153', phone2Raw: '51968243153', email: 'abogadoasociadomym@gmail.com',
-  whatsapp: 'https://wa.me/51912417650?text=Hola%2C%20necesito%20una%20consulta%20legal%20urgente',
+  phone: C.telefono, phoneRaw: raw(C.telefono), phone2: C.whatsapp2, phone2Raw: raw(C.whatsapp2), email: C.correo,
+  whatsapp: `https://wa.me/${raw(C.telefono)}?text=${encodeURIComponent(C.mensajeWhatsapp)}`,
   // Formulario: crear una clave gratis en https://web3forms.com con el correo del estudio y ponerla en Vercel
   // como variable de entorno PUBLIC_WEB3FORMS_KEY. Sin clave, el formulario envía la consulta por WhatsApp.
-  offices: [
-    { id: 'independencia', tag: 'Sede corporativa', name: 'Sede Principal – Lima Norte (Independencia)', address: 'Av. Carlos Izaguirre N.° 154, 3.er piso, Of. 301, Independencia, Lima', ref: 'Frente a la Municipalidad de Independencia', hours: 'Lunes a Viernes: 8:30 am – 7:00 pm | Sábados previa cita', map: 'https://maps.google.com/?q=Av.+Carlos+Izaguirre+154+Independencia+Lima' },
-    { id: 'cercado', tag: 'Litigios & Penal', name: 'Sede Centro – Tribunales y Fiscalías', address: 'Jr. Paraguay N.° 400, Of. 206, Cercado de Lima', ref: 'Esquina con Av. España, cerca al Palacio de Justicia y Ministerio Público', hours: 'Cobertura 24 horas para flagrancias e investigaciones urgentes', map: 'https://maps.google.com/?q=Jr.+Paraguay+400+Cercado+de+Lima' },
-  ],
+  offices: DATA.sedes.map(o => ({ id: o.id, tag: o.etiqueta, name: o.nombre, address: o.direccion, ref: o.referencia, hours: o.horario, map: o.mapa || `https://maps.google.com/?q=${encodeURIComponent(o.direccion)}` })),
 }
 export const NAV = [
   { to: '/', label: 'Inicio' }, { to: '/nosotros', label: 'Nosotros', children: [{ to: '/nosotros#quienes', label: '¿Quiénes somos?' }, { to: '/nosotros#equipo', label: 'Nuestro equipo legal' }] }, { to: '/especialidades', label: 'Especialidades' },
@@ -35,19 +38,9 @@ export const STEPS = [
   { n: '03', k: 'Litigación firme', t: 'Acción Procesal', d: 'Interposición oportuna de recursos y presencia activa en audiencias orales decisivas.' },
   { n: '04', k: 'Rendición y ética', t: 'Reportes Transparentes', d: 'Informes de avance semanales e información directa con el socio a cargo.' },
 ]
-export const TESTIMONIALS = [
-  { name: 'Carlos M.', tag: 'Caso penal', text: 'Lograron resolver mi caso penal con gran profesionalismo y rapidez. Excelente trato humano y acompañamiento en cada audiencia.' },
-  { name: 'Mariana R.', tag: 'Derecho de familia', text: 'Su asesoría en mi proceso familiar y régimen de tenencia fue impecable. Muy agradecida por la firmeza y empatía con que defendieron los derechos de mis hijos.' },
-  { name: 'Ing. Jorge L.', tag: 'Asesoría corporativa', text: 'Resolvieron una contingencia corporativa y contractual compleja salvaguardando el patrimonio de nuestra empresa. Rigor técnico de primer nivel.' },
-]
-export const TEAM = {
-  lead: { name: 'Dr. Magallanes', role: 'Socio Fundador – Especialista Penal', tag: 'Socio principal', text: 'Más de 18 años de trayectoria en litigios penales de alta complejidad, defensas constitucionales y flagrancias en Lima y a nivel nacional.' },
-  others: [
-    { name: 'Dra. Patricia Montero', role: 'Socia – Derecho de Familia y Civil', tag: 'Socia', text: 'Especialista en litigación civil, sucesiones, régimen de tenencia y procesos de alimentos con enfoque de alta protección patrimonial.' },
-    { name: 'Dr. Fernando Salazar', role: 'Abogado Asociado – Corporativo y Laboral', tag: 'Asociado', text: 'Asesor empresarial enfocado en prevención de riesgos, saneamiento societario y defensa en fiscalizaciones laborales.' },
-    { name: 'Dra. Lucía Mendoza', role: 'Abogada Litigante – Procesal y Penal', tag: 'Litigante', text: 'Especialista en medidas cautelares, apelaciones y acompañamiento técnico en sede fiscal y judicial.' },
-  ],
-}
+export const TESTIMONIALS = DATA.testimonios.map(t => ({ name: t.nombre, tag: t.caso, text: t.texto }))
+const team = DATA.equipo.map(m => ({ name: m.nombre, role: m.cargo, tag: m.etiqueta, text: m.descripcion, photo: m.foto || '' }))
+export const TEAM = { lead: team[0], others: team.slice(1) }
 export const VALUES = [
   { t: 'Lealtad Procesal', d: 'Fidelidad inquebrantable a los intereses de la causa y a la confianza de nuestros clientes.' },
   { t: 'Rigor Jurídico', d: 'Profundidad analítica y respaldo doctrinario en cada escrito. No improvisamos.' },
@@ -58,8 +51,6 @@ export const CATEGORIES = ['Todas', 'Penal', 'Familia', 'Civil', 'Laboral', 'Cor
 export const CASE_TYPES = ['Derecho Penal', 'Derecho de Familia', 'Derecho Civil', 'Derecho Laboral', 'Derecho Corporativo', 'Derecho Inmobiliario']
 
 // Pegue aquí URLs reales (o rutas en /public). Vacío = placeholder elegante.
-// FOTOS: subir las fotos reales a public/fotos/ y poner aquí sus rutas (ej. '/fotos/equipo.jpg').
-// Vacío = se muestra el fondo decorativo azul y dorado.
-export const IMAGES = { heroVideo: '', hero: '', about: '', room: '', team: '', contactMap: '' }
-export const TEAM_PHOTOS = ['', '', '']
+export const IMAGES = { heroVideo: '', hero: '', about: DATA.fotos.portada || '', room: DATA.fotos.fondoPilares || '', team: team[0]?.photo || '', contactMap: '' }
+export const TEAM_PHOTOS = team.slice(1).map(m => m.photo)
 export const CLIENTS = ['Sector Corporativo', 'Inmobiliarias', 'Familias', 'Constructoras', 'Comercio', 'Salud']
