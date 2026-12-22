@@ -7,7 +7,7 @@ const raw = t => '51' + String(t).replace(/\D/g, '').replace(/^51/, '')
 const C = DATA.contacto
 
 export const SITE = {
-  name: 'Abogados & Asociados Magallanes', legalName: 'Abogados & Asociados Magallanes-Montero SAC', tagline: 'Compromiso y excelencia en cada caso',
+  name: 'Abogados & Asociados Magallanes', legalName: 'Abogados & Asociados Magallanes-Montero E.I.R.L.', ruc: '20612392243', tagline: 'Compromiso y excelencia en cada caso',
   phone: C.telefono, phoneRaw: raw(C.telefono), phone2: C.whatsapp2, phone2Raw: raw(C.whatsapp2), email: C.correo,
   whatsapp: `https://wa.me/${raw(C.telefono)}?text=${encodeURIComponent(C.mensajeWhatsapp)}`,
   // Formulario: crear una clave gratis en https://web3forms.com con el correo del estudio y ponerla en Vercel

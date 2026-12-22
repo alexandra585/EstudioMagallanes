@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap'
 
 // IMPORTANTE: cuando compren el dominio propio (ej. https://www.magallanesmontero.pe),
 // cambien esta URL. Se usa para la URL canónica, el sitemap y las etiquetas de redes sociales.
-export const SITE_URL = 'https://estudio-magallanes.vercel.app'
+export const SITE_URL = 'https://estudiomagallanes.pe'
 
 export default defineConfig({
   site: SITE_URL,

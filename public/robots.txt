@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://estudio-magallanes.vercel.app/sitemap-index.xml
+Sitemap: https://estudiomagallanes.pe/sitemap-index.xml

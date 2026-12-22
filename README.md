@@ -17,7 +17,7 @@ Para dar acceso a otra persona: en Pages CMS, Settings → Collaborators → inv
 - Textos SEO y preguntas frecuentes de cada especialidad: `src/config/services-content.js`
 - Datos estructurados para Google (dirección, horario, redes): `src/config/schema.js`
 - Artículos del blog: un archivo `.md` por artículo en `src/content/blog/` (con `draft: true` no se publica)
-- URL del sitio (cambiar al comprar dominio): `astro.config.mjs` y `public/robots.txt`
+- URL del sitio: https://estudiomagallanes.pe (definida en `astro.config.mjs` y `public/robots.txt`). DNS gestionado en Vercel (nameservers ns1/ns2.vercel-dns.com en Punto.pe).
 
 ## Formulario de contacto
 Crear una clave gratis en https://web3forms.com con el correo del estudio y agregarla en Vercel
