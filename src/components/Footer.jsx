@@ -21,7 +21,7 @@ export default function Footer() {
           {SITE.offices.map(o => <li key={o.id} className="flex gap-3"><MapPin size={16} className="mt-0.5 shrink-0 text-gold" />{o.address}</li>)}</ul></div>
     </div>
     <div className="relative border-t border-white/10 py-5"><div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-slate-500 sm:flex-row">
-      <span>© {new Date().getFullYear()} {SITE.legalName}. Todos los derechos reservados.</span>
+      <span>© {new Date().getFullYear()} {SITE.legalName} · RUC {SITE.ruc}. Todos los derechos reservados.</span>
       <Link to="/privacidad" className="hover:text-gold">Política de privacidad</Link></div></div>
   </footer>)
 }

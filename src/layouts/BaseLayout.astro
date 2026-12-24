@@ -9,7 +9,8 @@ import { localBusinessSchema } from '../config/schema.js'
 
 const { title, description, image = '/og-image.jpg', type = 'website', schema = [], noindex = false } = Astro.props
 const fullTitle = title.includes('Magallanes') ? title : `${title} | ${SITE.name}`
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site).href
+// Con build.format 'file' Astro.url termina en .html; la URL pública (cleanUrls en Vercel) no lo lleva
+const canonical = new URL(Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/', Astro.site).href
 const ogImage = new URL(image, Astro.site).href
 const gscToken = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION
 const schemas = [localBusinessSchema(Astro.site.href.replace(/\/$/, '')), ...schema]
@@ -49,7 +50,7 @@ const schemas = [localBusinessSchema(Astro.site.href.replace(/\/$/, '')), ...sch
   </head>
   <body>
     <div class="flex min-h-screen flex-col pb-14 md:pb-0">
-      <Header client:load current={Astro.url.pathname.replace(/\/$/, '') || '/'} />
+      <Header client:load current={Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/'} />
       <main class="flex-1"><slot /></main>
       <Footer />
       <WhatsAppButton />

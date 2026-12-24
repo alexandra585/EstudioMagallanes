@@ -9,6 +9,7 @@ export function localBusinessSchema(baseUrl) {
     '@id': `${baseUrl}/#estudio`,
     name: SITE.name,
     legalName: SITE.legalName,
+    taxID: SITE.ruc,
     url: baseUrl,
     logo: `${baseUrl}/logo.png`,
     image: `${baseUrl}/og-image.jpg`,
