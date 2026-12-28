@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
-const KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY
+// Clave pública de Web3Forms (cuenta contacto@estudiomagallanes.pe). Se puede reemplazar con la variable PUBLIC_WEB3FORMS_KEY en Vercel.
+const KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY || '7b745636-f4ce-42de-ba25-ec46c6e71f1e'
 import { MapPin, Clock, Navigation, Phone, Mail, ExternalLink, ShieldCheck, ArrowRight, CheckCircle2, AlertTriangle } from 'lucide-react'
 import SocialLinks from '../components/SocialLinks'
 import Reveal from '../components/Reveal'
@@ -12,7 +13,7 @@ export default function Contact() {
   const sent = status === 'sent'
   const [f, setF] = useState({ name: '', phone: '', type: '', msg: '', ok: false, botcheck: false })
   const set = k => e => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
-  // Con PUBLIC_WEB3FORMS_KEY en Vercel la consulta llega al correo (Web3Forms, gratis). Sin clave, se abre WhatsApp con la consulta escrita.
+  // La consulta llega a contacto@ por Web3Forms (gratis). Sin clave, se abre WhatsApp con la consulta escrita.
   const submit = async e => {
     e.preventDefault()
     if (f.botcheck) return
