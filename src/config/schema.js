@@ -29,6 +29,10 @@ export function localBusinessSchema(baseUrl) {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
       opens: '08:30', closes: '19:00',
+    }, {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Saturday'],
+      opens: '10:00', closes: '13:00',
     }],
     knowsAbout: SERVICES.map(s => s.title),
     // Redes sociales cargadas en el panel (ayuda a Google a vincular la marca con sus perfiles)
