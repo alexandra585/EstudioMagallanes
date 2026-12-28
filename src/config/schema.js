@@ -41,7 +41,7 @@ export function localBusinessSchema(baseUrl) {
       '@type': 'LegalService',
       name: `${SITE.name} – Sede Cercado de Lima`,
       telephone: `+${SITE.phoneRaw}`,
-      address: { '@type': 'PostalAddress', streetAddress: 'Av. Paraguay 400, Of. 206', addressLocality: 'Cercado de Lima', addressRegion: 'Lima', addressCountry: 'PE' },
+      address: { '@type': 'PostalAddress', streetAddress: 'Av. Paraguay 400, 2.° piso, Of. 206', addressLocality: 'Cercado de Lima', addressRegion: 'Lima', addressCountry: 'PE' },
     }],
   }
 }
